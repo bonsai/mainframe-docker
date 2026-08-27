@@ -1,0 +1,33 @@
+services:
+
+  mvs:
+    image: ghcr.io/skunklabz/tk4-hercules:latest
+    container_name: tk4-hercules
+    stdin_open: true
+    tty: true
+    ports:
+      - "3270:3270"
+      - "8038:8038"
+    volumes:
+      - tk4-conf:/tk4-/conf
+      - tk4-dasd:/tk4-/dasd
+      - tk4-log:/tk4-/log
+    restart: unless-stopped
+
+  mcp:
+    build: ./mvs-mcp
+    container_name: mvs-mcp
+    environment:
+      MVS_HOST: mvs
+      MVS_TN3270_PORT: "3270"
+      MVS_WEB_CONSOLE: "http://mvs:8038"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mvs
+    restart: unless-stopped
+
+volumes:
+  tk4-conf:
+  tk4-dasd:
+  tk4-log:

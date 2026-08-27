@@ -1,0 +1,11 @@
+[project]
+name = "mvs-mcp"
+version = "0.1.0"
+description = "MCP server for MVS 3.8J on Hercules"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.scripts]
+mvs-mcp = "src.server:main"
